@@ -1,0 +1,132 @@
+:root {
+    --pastel-sage: #7f9a88;
+    --pastel-sage-dark: #526a5a;
+    --pastel-lavender: #aaa0c6;
+    --pastel-lavender-dark: #746b91;
+    --pastel-peach: #d49a7d;
+    --pastel-cream: #f5f2e9;
+    --ink-muted: #69736d;
+    --ink-heading: #2f4337;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background:
+        linear-gradient(rgba(82, 106, 90, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(82, 106, 90, 0.025) 1px, transparent 1px),
+        var(--pastel-cream);
+    background-size: 32px 32px;
+    color: #526057;
+    min-height: 100vh;
+}
+
+body::selection,
+::selection {
+    background: #d9d2e8;
+    color: #514a67;
+}
+
+.glass {
+    background: rgba(255, 254, 249, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid rgba(82, 106, 90, 0.10);
+    box-shadow: 0 12px 28px -20px rgba(47, 67, 55, 0.28);
+}
+
+.gradient-primary {
+    background: var(--pastel-sage);
+    box-shadow: 0 8px 18px -12px rgba(82, 106, 90, 0.70);
+}
+
+.gradient-soft {
+    background: #eee9dc;
+}
+
+.text-gradient {
+    color: var(--ink-heading);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+/* Keep supporting UI accents soft without touching every Tailwind class in each page. */
+.bg-pink-50,
+.bg-pink-50\/80 {
+    background-color: rgba(221, 169, 144, 0.10) !important;
+}
+
+.border-pink-100,
+.border-pink-200,
+.border-pink-200\/70 {
+    border-color: rgba(221, 169, 144, 0.28) !important;
+}
+
+.text-pink-500,
+.text-pink-600,
+.hover\:text-pink-600:hover {
+    color: #9a7464 !important;
+}
+
+.bg-sky-50 {
+    background-color: rgba(170, 160, 198, 0.10) !important;
+}
+
+.border-sky-100,
+.border-sky-200 {
+    border-color: rgba(170, 160, 198, 0.30) !important;
+}
+
+.text-sky-500,
+.text-sky-600,
+.text-sky-700,
+.hover\:text-sky-600:hover {
+    color: #746b91 !important;
+}
+
+.bg-purple-50,
+.bg-purple-100 {
+    background-color: rgba(170, 160, 198, 0.12) !important;
+}
+
+.border-purple-100,
+.border-purple-200 {
+    border-color: rgba(170, 160, 198, 0.28) !important;
+}
+
+.text-purple-600,
+.text-purple-700 {
+    color: #746b91 !important;
+}
+
+.border-slate-100,
+.border-slate-200 {
+    border-color: #e8e7df !important;
+}
+
+.bg-slate-100 {
+    background-color: #efeee7 !important;
+}
+
+.text-slate-800 {
+    color: #455449 !important;
+}
+
+.text-slate-700 {
+    color: #526057 !important;
+}
+
+.text-slate-600,
+.text-slate-500,
+.text-slate-400 {
+    color: var(--ink-muted) !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c8cdc5;
+    border-radius: 999px;
+}
