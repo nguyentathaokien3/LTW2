@@ -1,0 +1,141 @@
+2026-11-26 22:14:16.458 -08:00 [INF] Now listening on: http://localhost:5000
+2026-11-26 22:14:16.540 -08:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-26 22:14:16.542 -08:00 [INF] Hosting environment: Development
+2026-11-26 22:14:16.544 -08:00 [INF] Content root path: D:\KTHP_LTW2\LaundryAPI
+2026-11-26 22:14:34.589 -08:00 [INF] HTTP GET /index.html => 200 in 148ms User=anonymous TraceId=0HNQC9MQG7FCR:00000001
+2026-11-26 22:14:34.691 -08:00 [INF] HTTP GET /app.js => 200 in 5ms User=anonymous TraceId=0HNQC9MQG7FCR:00000002
+2026-11-26 22:15:08.338 -08:00 [ERR] An exception occurred in the database while saving changes for context type 'LaundryAPI.Data.AppDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.Users' with unique index 'IX_Users_Email'. The duplicate key value is (kiennguyen.010105@gmail.com).
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+   at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+ClientConnectionId:7eef7511-5853-4a6b-a2a1-5f85d084cbb5
+Error Number:2601,State:1,Class:14
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.Users' with unique index 'IX_Users_Email'. The duplicate key value is (kiennguyen.010105@gmail.com).
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+   at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+ClientConnectionId:7eef7511-5853-4a6b-a2a1-5f85d084cbb5
+Error Number:2601,State:1,Class:14
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-11-26 22:15:08.386 -08:00 [INF] HTTP POST /api/Users/register => 200 in 5964ms User=anonymous TraceId=0HNQC9MQG7FCS:00000001
+2026-11-26 22:15:08.422 -08:00 [ERR] Unhandled exception. TraceId=0HNQC9MQG7FCS:00000001 POST /api/Users/register
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert duplicate key row in object 'dbo.Users' with unique index 'IX_Users_Email'. The duplicate key value is (kiennguyen.010105@gmail.com).
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.Connection.SqlConnectionInternal.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+   at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+ClientConnectionId:7eef7511-5853-4a6b-a2a1-5f85d084cbb5
+Error Number:2601,State:1,Class:14
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at LaundryAPI.Repositories.UserRepository.SaveChangesAsync() in D:\KTHP_LTW2\LaundryAPI\Repositories\UserRepository.cs:line 90
+   at LaundryAPI.Services.UserService.RegisterAsync(UserRegisterDto request) in D:\KTHP_LTW2\LaundryAPI\Services\UserService.cs:line 59
+   at LaundryAPI.Controllers.UsersController.Register(UserRegisterDto request) in D:\KTHP_LTW2\LaundryAPI\Controllers\UsersController.cs:line 46
+   at lambda_method9(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at LaundryAPI.Middleware.RequestLoggingMiddleware.InvokeAsync(HttpContext context) in D:\KTHP_LTW2\LaundryAPI\Middleware\RequestLoggingMiddleware.cs:line 22
+   at LaundryAPI.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in D:\KTHP_LTW2\LaundryAPI\Middleware\ExceptionHandlingMiddleware.cs:line 32
+2026-11-26 22:15:08.511 -08:00 [INF] HTTP POST /api/Users/register => 201 in 7935ms User=anonymous TraceId=0HNQC9MQG7FCR:00000003
+2026-11-26 22:19:22.907 -08:00 [INF] Now listening on: http://localhost:5000
+2026-11-26 22:19:23.028 -08:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-26 22:19:23.029 -08:00 [INF] Hosting environment: Development
+2026-11-26 22:19:23.029 -08:00 [INF] Content root path: D:\KTHP_LTW2\LaundryAPI
+2026-11-26 22:19:35.125 -08:00 [INF] HTTP POST /api/Users/register => 400 in 3026ms User=anonymous TraceId=0HNQC9PJ78APU:00000001
+2026-11-26 22:19:58.104 -08:00 [INF] HTTP POST /api/Users/register => 400 in 53ms User=anonymous TraceId=0HNQC9PJ78APV:00000001
+2026-11-26 22:20:15.543 -08:00 [INF] HTTP POST /api/Users/register => 400 in 87ms User=anonymous TraceId=0HNQC9PJ78AQ0:00000001
+2026-11-26 22:20:32.201 -08:00 [INF] HTTP POST /api/Users/register => 400 in 124ms User=anonymous TraceId=0HNQC9PJ78AQ1:00000001
+2026-11-26 22:27:16.699 -08:00 [INF] HTTP GET /index.html => 200 in 47ms User=anonymous TraceId=0HNQC9PJ78AQ2:00000001
+2026-11-26 22:27:36.678 -08:00 [INF] HTTP GET /index.html => 304 in 3ms User=anonymous TraceId=0HNQC9PJ78AQ3:00000001
+2026-11-26 22:28:07.557 -08:00 [INF] HTTP POST /api/Users/register => 400 in 129ms User=anonymous TraceId=0HNQC9PJ78AQ3:00000002
+2026-11-26 22:28:25.984 -08:00 [INF] HTTP POST /api/Users/login => 200 in 223ms User=anonymous TraceId=0HNQC9PJ78AQ3:00000003
+2026-11-26 22:28:26.138 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50 => 404 in 143ms User=Thao Kien TraceId=0HNQC9PJ78AQ4:00000001
+2026-11-26 22:28:26.538 -08:00 [INF] HTTP GET /api/Customers?pageNumber=1&pageSize=8&searchTerm= => 200 in 545ms User=Thao Kien TraceId=0HNQC9PJ78AQ3:00000004
+2026-11-26 22:28:26.560 -08:00 [INF] HTTP GET /api/Orders?pageNumber=1&pageSize=8&searchTerm=&status= => 200 in 565ms User=Thao Kien TraceId=0HNQC9PJ78AQ5:00000001
+2026-11-26 22:28:35.513 -08:00 [INF] HTTP GET /api/Customers?pageNumber=1&pageSize=8&searchTerm= => 200 in 7ms User=Thao Kien TraceId=0HNQC9PJ78AQ5:00000002
+2026-11-26 22:28:36.705 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50 => 404 in 1ms User=Thao Kien TraceId=0HNQC9PJ78AQ5:00000003
+2026-11-26 22:28:38.356 -08:00 [INF] HTTP GET /api/Orders?pageNumber=1&pageSize=8&searchTerm=&status= => 200 in 126ms User=Thao Kien TraceId=0HNQC9PJ78AQ5:00000004
+2026-11-26 22:28:51.886 -08:00 [INF] HTTP GET /api/Customers?pageNumber=1&pageSize=8&searchTerm= => 200 in 64ms User=Thao Kien TraceId=0HNQC9PJ78AQ5:00000005
+2026-11-26 22:28:52.955 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50 => 404 in 0ms User=Thao Kien TraceId=0HNQC9PJ78AQ5:00000006
+2026-11-26 22:29:16.394 -08:00 [INF] HTTP POST /api/Users/login => 401 in 6ms User=anonymous TraceId=0HNQC9PJ78AQ5:00000007
+2026-11-26 22:29:20.090 -08:00 [INF] HTTP POST /api/Users/login => 401 in 2ms User=anonymous TraceId=0HNQC9PJ78AQ5:00000008
+2026-11-26 22:29:24.553 -08:00 [INF] HTTP GET /swagger/index.html => 200 in 150ms User=anonymous TraceId=0HNQC9PJ78AQ5:00000009
+2026-11-26 22:29:24.643 -08:00 [INF] HTTP GET /swagger/swagger-ui-standalone-preset.js => 200 in 24ms User=anonymous TraceId=0HNQC9PJ78AQ4:00000002
+2026-11-26 22:29:24.667 -08:00 [INF] HTTP GET /swagger/swagger-ui.css => 200 in 79ms User=anonymous TraceId=0HNQC9PJ78AQ5:0000000A
+2026-11-26 22:29:24.737 -08:00 [INF] HTTP GET /swagger/swagger-ui-bundle.js => 200 in 149ms User=anonymous TraceId=0HNQC9PJ78AQ3:00000005
+2026-11-26 22:29:25.553 -08:00 [INF] HTTP GET /swagger/v1/swagger.json => 200 in 344ms User=anonymous TraceId=0HNQC9PJ78AQ3:00000006

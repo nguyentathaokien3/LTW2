@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đơn Hàng Của Tôi — Tra Cứu Lịch Sử Giặt Ủi | 2H Laundry Đà Nẵng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="text-slate-700 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Header dùng chung từ layout.js -->
+    <div id="app-header"></div>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <!-- Breadcrumb & Tiêu đề -->
+        <div>
+            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-4">
+                <a href="/index.html" class="hover:text-pink-600 transition">Home</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-pink-600 font-bold">Đơn hàng của tôi</span>
+            </nav>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+                        Theo Dõi <span class="text-gradient">Đơn Hàng Của Tôi</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Xem trạng thái xử lý giặt sấy 2H và chi tiết các đơn hàng bạn đã đặt tại 2H Laundry
+                    </p>
+                </div>
+                <a href="/booking.html"
+                    class="px-5 py-2.5 rounded-2xl gradient-primary text-white font-bold text-xs sm:text-sm shadow-md shadow-pink-500/20 hover:opacity-95 transition flex items-center gap-2 self-start">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Đặt lịch giặt mới
+                </a>
+            </div>
+        </div>
+
+        <!-- Khung tra cứu bảo mật theo SĐT hoặc Mã đơn của khách -->
+        <div class="glass rounded-3xl p-5 sm:p-6 border border-pink-100">
+            <form id="my-order-lookup-form" class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input type="text" id="lookup-keyword" required
+                        placeholder="Nhập chính xác Số điện thoại đặt đơn (vd: 0905123456) hoặc Mã đơn (ORD-...)"
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-pink-400 outline-none text-xs sm:text-sm" />
+                </div>
+                <button type="submit"
+                    class="px-6 py-2.5 rounded-xl gradient-primary text-white font-bold text-xs sm:text-sm shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2 shrink-0">
+                    <i data-lucide="search-check" class="w-4 h-4"></i> Tra cứu đơn
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400 mt-2.5 flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i>
+                <span>Để bảo mật thông tin khách hàng, hệ thống chỉ hiển thị các đơn khớp đúng số điện thoại hoặc mã đơn của bạn.</span>
+            </p>
+        </div>
+
+        <!-- Danh sách thẻ đơn hàng của riêng khách -->
+        <div id="my-orders-list" class="space-y-4"></div>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <script type="module" src="/js/my-orders.js?v=20261207-profile-menu-v1"></script>
+</body>
+</html>

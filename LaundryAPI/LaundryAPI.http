@@ -1,0 +1,20 @@
+@LaundryAPI_HostAddress = http://localhost:5000
+@AdminToken = <admin-jwt>
+@OrderId = 1
+
+GET {{LaundryAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{LaundryAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+### Confirm an order payment after verifying the bank transfer
+PATCH {{LaundryAPI_HostAddress}}/api/Orders/{{OrderId}}/payment
+Authorization: Bearer {{AdminToken}}
+Accept: application/json
+
+###

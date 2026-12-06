@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý Đơn hàng — Giặt Ủi 2H Đà Nẵng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="text-slate-700 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <div id="app-header"></div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <!-- Trạng thái khóa khi chưa đăng nhập -->
+        <div id="orders-locked" class="hidden glass rounded-3xl p-12 text-center max-w-md mx-auto my-10 space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl gradient-primary text-white flex items-center justify-center shadow-lg">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-800">Yêu cầu Đăng nhập</h2>
+            <p class="text-xs text-slate-500">Vui lòng đăng nhập tài khoản để xem và quản lý danh sách đơn hàng giặt ủi.</p>
+            <button type="button" onclick="window.openAuthModal('login', 'Vui lòng đăng nhập để quản lý đơn hàng.', () => location.reload())"
+                class="px-6 py-3 rounded-2xl gradient-primary text-white font-bold text-xs shadow-md">
+                Đăng nhập ngay
+            </button>
+        </div>
+
+        <!-- Nội dung Quản lý Đơn hàng -->
+        <div id="orders-content" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-extrabold text-slate-800">Quản lý Đơn hàng Giặt ủi</h1>
+                    <p class="text-sm text-slate-500">Theo dõi các đơn hàng đã đặt và cập nhật trạng thái xử lý</p>
+                </div>
+                <a href="/index.html#section-booking"
+                    class="px-5 py-2.5 rounded-2xl gradient-primary text-white font-bold text-sm shadow-md flex items-center gap-2 self-start">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Đặt đơn mới
+                </a>
+            </div>
+
+            <div class="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input type="text" id="order-search" placeholder="Tìm mã đơn, tên khách hoặc SĐT..."
+                        class="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-slate-200 focus:border-pink-400 outline-none text-sm" />
+                </div>
+                <select id="order-status-filter" class="px-4 py-2 rounded-xl bg-white border border-slate-200 focus:border-sky-400 outline-none text-sm font-medium">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="Pending">Chờ nhận đồ (Pending)</option>
+                    <option value="Washing">Đang giặt sấy (Washing)</option>
+                    <option value="Ready">Sẵn sàng giao (Ready)</option>
+                    <option value="Completed">Hoàn thành (Completed)</option>
+                    <option value="Cancelled">Đã hủy (Cancelled)</option>
+                </select>
+            </div>
+
+            <div class="glass rounded-3xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200/70 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-white/50">
+                                <th class="py-4 px-5">Mã đơn</th>
+                                <th class="py-4 px-5">Khách hàng</th>
+                                <th class="py-4 px-5">Dịch vụ đã đặt</th>
+                                <th class="py-4 px-5">Tổng tiền</th>
+                                <th class="py-4 px-5">Trạng thái</th>
+                                <th class="py-4 px-5 text-right">Cập nhật</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="orders-pagination" class="p-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <script type="module" src="/js/orders.js?v=20261207-profile-menu-v1"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giặt Ủi Giao Nhận Tận Nơi Đà Nẵng – Đặt Lịch Online | 2H Laundry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="text-slate-700 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Header dùng chung từ layout.js -->
+    <div id="app-header"></div>
+
+    <main>
+        <!-- BREADCRUMB & HERO -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-6">
+                <a href="/index.html" class="hover:text-pink-600 transition">Home</a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                <span class="text-pink-600 font-bold">Giặt ủi giao nhận tận nơi Đà Nẵng</span>
+            </nav>
+
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-100 text-pink-700 text-xs font-bold">
+                    <i data-lucide="truck" class="w-3.5 h-3.5"></i> Shipper Nhận & Trả Đồ Tận Nơi Tại Đà Nẵng
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 leading-tight">
+                    Đặt Lịch <span class="text-gradient">Giặt Ủi Giao Nhận Tận Nơi</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Phục vụ tận nơi tại <b>nhà riêng, căn hộ, khách sạn, resort</b> khu vực biển Mỹ Khê, phố Tây An Thượng và toàn TP. Đà Nẵng.
+                    Vui lòng điền đầy đủ thông tin bên dưới để chúng tôi liên hệ xác nhận và đến nhận quần áo ngay!
+                </p>
+            </div>
+        </section>
+
+        <!-- KHU VỰC FORM ĐẶT LỊCH + THÔNG TIN HỖ TRỢ NHANH -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+                <!-- CỘT TRÁI (7 CỘT): FORM BOOKING ĐẦY ĐỦ -->
+                <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8 border-2 border-pink-200/80 relative overflow-hidden">
+                    <div class="absolute -right-14 -top-14 w-44 h-44 rounded-full bg-pink-400/15 blur-2xl"></div>
+                    <div class="absolute -left-14 -bottom-14 w-44 h-44 rounded-full bg-sky-400/15 blur-2xl"></div>
+
+                    <div class="relative z-10 mb-6">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-gradient">Thông Tin Đặt Lịch Giao Nhận</h2>
+                        <p class="text-xs text-slate-500 mt-1">Nhân viên Giặt Ủi 2H sẽ gọi điện xác nhận qua số điện thoại bạn cung cấp.</p>
+                    </div>
+
+                    <form id="booking-page-form" class="relative z-10 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Họ và tên khách hàng *</label>
+                                <input type="text" id="bp-fullname" required placeholder="Vd: Nguyễn Thị Mai"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-pink-400 outline-none text-sm" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Số điện thoại / Zalo *</label>
+                                <input type="tel" id="bp-phone" required maxlength="12" inputmode="tel" placeholder="Vd: 0905123456"
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-sky-400 outline-none text-sm" />
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-3 space-y-2">
+                                <label class="block text-xs font-bold text-slate-600">Hình thức nhận & giao trả đồ *</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="bp-delivery" value="AtStore" checked class="peer sr-only" />
+                                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-pink-500 peer-checked:bg-pink-50/40 transition flex items-start gap-3">
+                                            <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                                                <i data-lucide="store" class="w-4 h-4"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="text-xs font-extrabold text-slate-800">Khách mang đồ tới tiệm</span>
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Miễn phí</span>
+                                                </div>
+                                                <p class="text-[11px] text-slate-500 mt-0.5">Nhận & trả tại 29 Trần Đức Thảo, Đà Nẵng</p>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="bp-delivery" value="Shipper" class="peer sr-only" />
+                                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-sky-500 peer-checked:bg-sky-50/40 transition flex items-start gap-3">
+                                            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+                                                <i data-lucide="bike" class="w-4 h-4"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="text-xs font-extrabold text-slate-800">Shipper tới nhà lấy & giao</span>
+                                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">+15.000đ</span>
+                                                </div>
+                                                <p class="text-[11px] text-slate-500 mt-0.5">Giao nhận tận nơi 2 chiều tại Đà Nẵng</p>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div id="bp-shipper-box" class="sm:col-span-3 hidden space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Loại địa điểm *</label>
+                                        <select id="bp-place-type"
+                                            class="w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 focus:border-pink-400 outline-none text-sm font-medium">
+                                            <option value="Nhà riêng / Căn hộ">Nhà riêng / Căn hộ</option>
+                                            <option value="Khách sạn / Resort">Khách sạn / Resort</option>
+                                            <option value="Homestay / Villa">Homestay / Villa</option>
+                                            <option value="Văn phòng / Cơ quan">Văn phòng / Cơ quan</option>
+                                        </select>
+                                    </div>
+                                    <div class="sm:col-span-2 space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <label class="block text-xs font-bold text-slate-600">Địa chỉ nhận & giao trả đồ tại Đà Nẵng *</label>
+                                            <button type="button" id="bp-gps-btn"
+                                                class="text-[11px] font-bold text-sky-600 hover:text-pink-600 flex items-center gap-1 transition">
+                                                <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i>
+                                                <span>Lấy vị trí hiện tại</span>
+                                            </button>
+                                        </div>
+                                        <input type="text" id="bp-address" placeholder="Số nhà, tên đường, tên khách sạn / số phòng..."
+                                            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-sky-400 outline-none text-sm" />
+                                    </div>
+                                </div>
+
+                                <div class="rounded-2xl overflow-hidden border border-sky-200/80 bg-white shadow-sm">
+                                    <div class="px-3.5 py-2 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between text-[11px]">
+                                        <span class="font-bold text-sky-700 flex items-center gap-1.5">
+                                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-pink-500"></i>
+                                            Xem trước vị trí shipper đến nhận đồ
+                                        </span>
+                                        <a id="bp-map-external" href="https://www.google.com/maps/search/?api=1&query=300+Ho+Nghinh,+Da+Nang" target="_blank" rel="noopener noreferrer"
+                                            class="font-bold text-pink-600 hover:underline">Mở Google Maps lớn ↗</a>
+                                    </div>
+                                    <iframe id="bp-map-iframe"
+                                        title="Định vị địa chỉ nhận đồ trên Google Maps"
+                                        class="w-full h-48 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Khung giờ hẹn shipper đến lấy</label>
+                                <select id="bp-pickup-time"
+                                    class="w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 focus:border-sky-400 outline-none text-sm font-medium">
+                                    <option value="Lấy ngay trong 30 phút">⚡ Lấy ngay trong 30 phút</option>
+                                    <option value="Buổi sáng (07h00 – 11h30)">Buổi sáng (07h00 – 11h30)</option>
+                                    <option value="Buổi trưa (11h30 – 14h00)">Buổi trưa (11h30 – 14h00)</option>
+                                    <option value="Buổi chiều (14h00 – 18h00)">Buổi chiều (14h00 – 18h00)</option>
+                                    <option value="Buổi tối (18h00 – 21h30)">Buổi tối (18h00 – 21h30)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Hình thức giao trả</label>
+                                <select id="bp-delivery-mode"
+                                    class="w-full px-3.5 py-3 rounded-xl bg-white border border-slate-200 focus:border-pink-400 outline-none text-sm font-medium">
+                                    <option value="Lấy liền sau 2 giờ">⚡ Giặt sấy lấy liền sau 2 giờ</option>
+                                    <option value="Giao trong ngày">Giao trong ngày theo giờ hẹn</option>
+                                    <option value="Gửi tại lễ tân khách sạn">Gửi tại lễ tân khách sạn / bảo vệ</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Danh sách dịch vụ chọn đặt -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-xs font-bold text-slate-600">Chọn dịch vụ & số lượng (Kg / Cái / Đôi) *</label>
+                                <button type="button" id="bp-add-row" class="text-xs font-bold text-pink-600 hover:underline flex items-center gap-1">
+                                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Thêm dịch vụ
+                                </button>
+                            </div>
+                            <div id="bp-rows-container" class="space-y-2.5"></div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1.5">Ghi chú thêm (Đồ trắng giặt riêng, áo vest, giày...)</label>
+                            <textarea id="bp-note" rows="2" placeholder="Vd: Nhờ shipper gọi trước 10 phút, có 1 áo trắng giặt riêng..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-pink-400 outline-none text-sm"></textarea>
+                        </div>
+
+                        <div class="sm:col-span-3 space-y-2">
+                            <label class="block text-xs font-bold text-slate-600">Phương thức thanh toán *</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="bp-payment" value="Cash" checked class="peer sr-only" />
+                                    <div class="p-3 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-emerald-500 peer-checked:bg-emerald-50/40 transition flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="banknote" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-extrabold text-slate-800 block">Tiền mặt (COD)</span>
+                                            <span class="text-[11px] text-slate-500">Thanh toán khi nhận đồ sạch</span>
+                                        </div>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="bp-payment" value="VietQR" class="peer sr-only" />
+                                    <div class="p-3 rounded-2xl border-2 border-slate-200 bg-white peer-checked:border-pink-500 peer-checked:bg-pink-50/40 transition flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="qr-code" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-xs font-extrabold text-slate-800 block">Chuyển khoản mã VietQR</span>
+                                            <span class="text-[11px] text-slate-500">Quét QR TPBank, nhập số tiền và mã đơn khi chuyển khoản</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl gradient-soft border border-pink-100 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <div class="w-full space-y-1.5">
+                                <div class="flex items-center justify-between text-xs text-slate-600">
+                                    <span>Tiền dịch vụ giặt ủi (tạm tính):</span>
+                                    <span id="bp-service-subtotal" class="font-bold text-slate-800">0 ₫</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs text-slate-600">
+                                    <span>Phí shipper giao nhận tận nơi:</span>
+                                    <span id="bp-shipping-fee" class="font-bold text-emerald-600">0 ₫ (Mang tới tiệm)</span>
+                                </div>
+                                <div class="pt-2 border-t border-pink-200/70 flex items-center justify-between">
+                                    <span class="text-xs sm:text-sm font-extrabold text-slate-800">Tổng thanh toán dự kiến:</span>
+                                    <span id="bp-total-price" class="text-xl sm:text-2xl font-extrabold text-gradient">0 ₫</span>
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="px-7 py-3.5 rounded-2xl gradient-primary text-white font-bold text-sm shadow-lg shadow-pink-500/25 hover:opacity-95 transition flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Gửi yêu cầu đặt lịch</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- CỘT PHẢI (5 CỘT): QUY TRÌNH GIAO NHẬN & LIÊN HỆ NHANH -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Hình ảnh & Cam kết -->
+                    <div class="glass rounded-3xl overflow-hidden border border-sky-100">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=900&q=80"
+                                alt="Giặt ủi giao nhận tận nơi Đà Nẵng 2H Laundry"
+                                class="w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent flex items-end p-5">
+                                <div class="text-white">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-pink-500 text-[10px] font-extrabold uppercase">Siêu tốc 2 Giờ</span>
+                                    <p class="text-sm font-extrabold mt-1">Nhận & Trả Đồ Tận Nơi Tại Đà Nẵng</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-base font-extrabold text-slate-800">Quy Trình Giao Nhận Tận Nơi 3 Bước</h3>
+
+                            <div class="space-y-3 text-xs">
+                                <div class="flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded-xl gradient-primary text-white font-extrabold flex items-center justify-center shrink-0">1</span>
+                                    <div>
+                                        <p class="font-extrabold text-slate-800">Đặt lịch Online hoặc Gọi Hotline</p>
+                                        <p class="text-slate-500 mt-0.5">Điền form bên cạnh hoặc nhắn Zalo, nhân viên gọi xác nhận ngay sau 2 phút.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded-xl gradient-primary text-white font-extrabold flex items-center justify-center shrink-0">2</span>
+                                    <div>
+                                        <p class="font-extrabold text-slate-800">Shipper đến tận nơi nhận đồ & cân ký</p>
+                                        <p class="text-slate-500 mt-0.5">Nhận đồ tại nhà riêng, lễ tân khách sạn/resort, phân loại và giặt riêng 1 máy.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <span class="w-7 h-7 rounded-xl gradient-primary text-white font-extrabold flex items-center justify-center shrink-0">3</span>
+                                    <div>
+                                        <p class="font-extrabold text-slate-800">Giao trả tận tay sau 2 giờ</p>
+                                        <p class="text-slate-500 mt-0.5">Quần áo sấy khô, xếp gọn gàng, thơm mùi OMO & Comfort, giao đúng hẹn.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Box Liên hệ trực tiếp -->
+                    <div class="glass rounded-3xl p-6 border border-pink-100 space-y-4">
+                        <h3 class="text-base font-extrabold text-slate-800">Cần Giao Nhận Gấp? Liên Hệ Ngay</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="tel:0384577489"
+                                class="p-3.5 rounded-2xl bg-pink-50 hover:bg-pink-100 border border-pink-200 transition text-center">
+                                <span class="text-[11px] font-bold text-pink-600 block">Hotline Cửa Hàng</span>
+                                <span class="text-sm font-extrabold text-slate-800">0384 577 489</span>
+                            </a>
+                            <a href="tel:0384577489"
+                                class="p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200 transition text-center">
+                                <span class="text-[11px] font-bold text-sky-600 block">Zalo / iMess</span>
+                                <span class="text-sm font-extrabold text-slate-800">0384 577 489</span>
+                            </a>
+                        </div>
+
+                        <div class="text-xs text-slate-600 space-y-1.5 pt-1 border-t border-slate-100">
+                            <p><b>Cửa hàng:</b> 29 Trần Đức Thảo, TP. Đà Nẵng</p>
+                            <p><b>Khu vực phục vụ:</b> Mỹ Khê, An Thượng, Sơn Trà, Hải Châu, Ngũ Hành Sơn...</p>
+                            <p><b>Giờ mở cửa:</b> 07h00 – 22h00 (Tất cả các ngày trong tuần)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="app-footer"></div>
+
+    <script type="module" src="/js/booking.js?v=20261207-profile-menu-v1"></script>
+</body>
+</html>

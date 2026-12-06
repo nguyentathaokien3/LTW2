@@ -1,0 +1,152 @@
+2026-11-27 00:34:09.103 -08:00 [ERR] Hosting failed to start
+System.IO.IOException: Failed to bind to address http://127.0.0.1:5000: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+ ---> System.Net.Sockets.SocketException (10048): Only one usage of each socket address (protocol/network address/port) is normally permitted.
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<StartAsync>g__OnBind|0(ListenOptions options, CancellationToken onBindCancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.LocalhostListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__16_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2026-11-27 07:03:28.040 -08:00 [INF] Now listening on: http://localhost:5000
+2026-11-27 07:03:28.187 -08:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-27 07:03:28.189 -08:00 [INF] Hosting environment: Development
+2026-11-27 07:03:28.191 -08:00 [INF] Content root path: D:\KTHP_LTW2\LaundryAPI
+2026-11-27 07:03:31.604 -08:00 [INF] HTTP GET /index.html => 200 in 85ms User=anonymous TraceId=0HNQCIUCRHUSD:00000001
+2026-11-27 07:03:31.702 -08:00 [INF] HTTP GET /js/home.js => 304 in 6ms User=anonymous TraceId=0HNQCIUCRHUSE:00000001
+2026-11-27 07:03:31.999 -08:00 [INF] HTTP GET /css/style.css => 304 in 3ms User=anonymous TraceId=0HNQCIUCRHUSD:00000002
+2026-11-27 07:03:32.986 -08:00 [INF] HTTP GET /js/layout.js => 304 in 0ms User=anonymous TraceId=0HNQCIUCRHUSE:00000002
+2026-11-27 07:03:32.986 -08:00 [INF] HTTP GET /js/api.js => 304 in 0ms User=anonymous TraceId=0HNQCIUCRHUSD:00000003
+2026-11-27 07:03:42.771 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 9516ms User=anonymous TraceId=0HNQCIUCRHUSD:00000004
+2026-11-27 07:04:10.681 -08:00 [INF] HTTP GET /index.html => 304 in 0ms User=anonymous TraceId=0HNQCIUCRHUSD:00000005
+2026-11-27 07:04:11.928 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 261ms User=anonymous TraceId=0HNQCIUCRHUSD:00000006
+2026-11-27 07:04:27.619 -08:00 [INF] HTTP POST /api/Auth/login => 401 in 474ms User=anonymous TraceId=0HNQCIUCRHUSD:00000007
+2026-11-27 07:07:18.263 -08:00 [INF] HTTP GET /index.html => 304 in 0ms User=anonymous TraceId=0HNQCIUCRHUSF:00000001
+2026-11-27 07:07:19.190 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 131ms User=anonymous TraceId=0HNQCIUCRHUSF:00000002
+2026-11-27 07:07:55.116 -08:00 [INF] HTTP POST /api/Auth/register => 200 in 869ms User=anonymous TraceId=0HNQCIUCRHUSF:00000003
+2026-11-27 07:07:57.391 -08:00 [INF] HTTP POST /api/Auth/login => 200 in 37ms User=anonymous TraceId=0HNQCIUCRHUSF:00000004
+2026-11-27 07:07:57.447 -08:00 [INF] HTTP GET /index.html => 304 in 6ms User=anonymous TraceId=0HNQCIUCRHUSF:00000005
+2026-11-27 07:07:58.032 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 48ms User=Admin TraceId=0HNQCIUCRHUSF:00000006
+2026-11-27 07:10:21.749 -08:00 [INF] HTTP GET /index.html => 304 in 0ms User=anonymous TraceId=0HNQCIUCRHUSG:00000001
+2026-11-27 07:10:22.343 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 15ms User=Admin TraceId=0HNQCIUCRHUSG:00000002
+2026-11-27 07:10:29.889 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 11ms User=anonymous TraceId=0HNQCIUCRHUSG:00000003
+2026-11-27 07:10:41.774 -08:00 [INF] HTTP POST /api/Auth/login => 200 in 3ms User=anonymous TraceId=0HNQCIUCRHUSG:00000004
+2026-11-27 07:10:41.844 -08:00 [INF] HTTP GET /index.html => 304 in 0ms User=anonymous TraceId=0HNQCIUCRHUSG:00000005
+2026-11-27 07:10:42.379 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 6ms User=Admin TraceId=0HNQCIUCRHUSG:00000006
+2026-11-27 07:10:46.681 -08:00 [INF] Application is shutting down...
+2026-11-27 07:11:21.692 -08:00 [INF] Now listening on: http://localhost:5000
+2026-11-27 07:11:21.788 -08:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-27 07:11:21.790 -08:00 [INF] Hosting environment: Development
+2026-11-27 07:11:21.792 -08:00 [INF] Content root path: D:\KTHP_LTW2\LaundryAPI
+2026-11-27 07:11:33.852 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 3209ms User=Admin TraceId=0HNQCJ2RLCCH7:00000001
+2026-11-27 07:13:01.353 -08:00 [INF] HTTP GET /index.html => 304 in 32ms User=anonymous TraceId=0HNQCJ2RLCCH7:00000002
+2026-11-27 07:13:07.820 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 602ms User=Admin TraceId=0HNQCJ2RLCCH7:00000003
+2026-11-27 07:13:15.527 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 40ms User=anonymous TraceId=0HNQCJ2RLCCH7:00000004
+2026-11-27 07:13:35.203 -08:00 [INF] HTTP POST /api/Auth/login => 200 in 85ms User=anonymous TraceId=0HNQCJ2RLCCH7:00000005
+2026-11-27 07:13:35.281 -08:00 [INF] HTTP GET /index.html => 304 in 3ms User=anonymous TraceId=0HNQCJ2RLCCH7:00000006
+2026-11-27 07:13:36.002 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 17ms User=Admin TraceId=0HNQCJ2RLCCH7:00000007
+2026-11-27 07:13:50.903 -08:00 [INF] HTTP GET /services.html => 304 in 1ms User=anonymous TraceId=0HNQCJ2RLCCH7:00000008
+2026-11-27 07:13:51.511 -08:00 [INF] HTTP GET /js/services.js => 304 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH7:00000009
+2026-11-27 07:13:51.696 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=100&searchTerm= => 200 in 17ms User=Admin TraceId=0HNQCJ2RLCCH7:0000000A
+2026-11-27 07:13:54.665 -08:00 [INF] HTTP GET /dry_cleaning.html => 304 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH7:0000000B
+2026-11-27 07:13:54.869 -08:00 [INF] HTTP GET /js/dry-cleaning.js => 404 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH7:0000000C
+2026-11-27 07:14:04.150 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 11ms User=Admin TraceId=0HNQCJ2RLCCH7:0000000D
+2026-11-27 07:21:06.255 -08:00 [INF] HTTP GET /index.html => 304 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH8:00000001
+2026-11-27 07:21:07.098 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 206ms User=Admin TraceId=0HNQCJ2RLCCH8:00000002
+2026-11-27 07:21:16.348 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 7ms User=anonymous TraceId=0HNQCJ2RLCCH8:00000003
+2026-11-27 07:21:32.501 -08:00 [INF] HTTP POST /api/Auth/login => 200 in 15ms User=anonymous TraceId=0HNQCJ2RLCCH8:00000004
+2026-11-27 07:21:32.572 -08:00 [INF] HTTP GET /index.html => 304 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH8:00000005
+2026-11-27 07:21:33.075 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 17ms User=Admin TraceId=0HNQCJ2RLCCH8:00000006
+2026-11-27 07:21:39.395 -08:00 [INF] HTTP GET /orders.html => 304 in 2ms User=anonymous TraceId=0HNQCJ2RLCCH8:00000007
+2026-11-27 07:21:39.620 -08:00 [INF] HTTP GET /js/orders.js => 304 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH8:00000008
+2026-11-27 07:21:40.511 -08:00 [INF] HTTP GET /api/Orders?pageNumber=1&pageSize=8&searchTerm=&status= => 200 in 360ms User=Admin TraceId=0HNQCJ2RLCCH8:00000009
+2026-11-27 07:21:45.305 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 85ms User=Admin TraceId=0HNQCJ2RLCCH8:0000000A
+2026-11-27 07:23:22.899 -08:00 [INF] HTTP GET /index.html => 304 in 1ms User=anonymous TraceId=0HNQCJ2RLCCH8:0000000B
+2026-11-27 07:23:23.578 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 12ms User=Admin TraceId=0HNQCJ2RLCCH8:0000000C
+2026-11-27 07:23:48.697 -08:00 [INF] HTTP GET /admin.html => 200 in 18ms User=anonymous TraceId=0HNQCJ2RLCCH8:0000000D
+2026-11-27 07:23:49.079 -08:00 [INF] HTTP GET /js/admin.js => 200 in 4ms User=anonymous TraceId=0HNQCJ2RLCCH8:0000000E
+2026-11-27 07:23:49.276 -08:00 [INF] HTTP GET /api/Orders?pageNumber=1&pageSize=20&searchTerm=&status= => 200 in 99ms User=Admin TraceId=0HNQCJ2RLCCH8:0000000F
+2026-11-27 07:23:49.276 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50 => 200 in 93ms User=Admin TraceId=0HNQCJ2RLCCHA:00000001
+2026-11-27 07:23:49.326 -08:00 [INF] HTTP GET /api/Customers?pageNumber=1&pageSize=15 => 200 in 148ms User=Admin TraceId=0HNQCJ2RLCCH9:00000001
+2026-11-27 07:24:24.000 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 10ms User=Admin TraceId=0HNQCJ2RLCCH9:00000002
+2026-11-27 07:25:04.802 -08:00 [INF] HTTP POST /api/LaundryServices => 201 in 552ms User=Admin TraceId=0HNQCJ2RLCCH9:00000003
+2026-11-27 07:25:04.823 -08:00 [INF] HTTP GET /api/Customers?pageNumber=1&pageSize=15 => 200 in 9ms User=Admin TraceId=0HNQCJ2RLCCH8:00000010
+2026-11-27 07:25:04.829 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50 => 200 in 16ms User=Admin TraceId=0HNQCJ2RLCCHA:00000002
+2026-11-27 07:25:04.841 -08:00 [INF] HTTP GET /api/Orders?pageNumber=1&pageSize=20&searchTerm=&status= => 200 in 28ms User=Admin TraceId=0HNQCJ2RLCCH9:00000004
+2026-11-27 07:25:18.599 -08:00 [INF] HTTP GET /booking.html => 304 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH9:00000005
+2026-11-27 07:25:19.005 -08:00 [INF] HTTP GET /js/booking.js => 304 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH9:00000006
+2026-11-27 07:25:19.172 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=100 => 200 in 13ms User=Admin TraceId=0HNQCJ2RLCCH9:00000007
+2026-11-27 07:25:47.071 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 15ms User=anonymous TraceId=0HNQCJ2RLCCH9:00000008
+2026-11-27 07:25:58.443 -08:00 [INF] HTTP POST /api/Auth/login => 401 in 10ms User=anonymous TraceId=0HNQCJ2RLCCH9:00000009
+2026-11-27 07:26:12.888 -08:00 [INF] HTTP POST /api/Auth/login => 401 in 2ms User=anonymous TraceId=0HNQCJ2RLCCH9:0000000A
+2026-11-27 07:26:35.926 -08:00 [INF] HTTP POST /api/Auth/register => 400 in 49ms User=anonymous TraceId=0HNQCJ2RLCCH9:0000000B
+2026-11-27 07:26:46.045 -08:00 [INF] HTTP POST /api/Auth/register => 400 in 6ms User=anonymous TraceId=0HNQCJ2RLCCH9:0000000C
+2026-11-27 07:27:02.796 -08:00 [INF] HTTP POST /api/Auth/register => 200 in 29ms User=anonymous TraceId=0HNQCJ2RLCCH9:0000000D
+2026-11-27 07:27:06.843 -08:00 [INF] HTTP POST /api/Auth/login => 200 in 4ms User=anonymous TraceId=0HNQCJ2RLCCH9:0000000E
+2026-11-27 07:27:06.872 -08:00 [INF] HTTP GET /index.html => 304 in 0ms User=anonymous TraceId=0HNQCJ2RLCCH9:0000000F
+2026-11-27 07:27:07.522 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 14ms User=Kien TraceId=0HNQCJ2RLCCH9:00000010
+2026-11-27 07:28:18.976 -08:00 [INF] HTTP GET /api/Customers?pageNumber=1&pageSize=10&searchTerm=0384577489 => 200 in 408ms User=Kien TraceId=0HNQCJ2RLCCH9:00000011
+2026-11-27 07:28:19.072 -08:00 [INF] HTTP POST /api/Customers => 201 in 87ms User=Kien TraceId=0HNQCJ2RLCCH9:00000012
+2026-11-27 07:28:19.486 -08:00 [INF] HTTP POST /api/Orders => 201 in 407ms User=Kien TraceId=0HNQCJ2RLCCH9:00000013
+2026-11-27 07:28:21.254 -08:00 [INF] HTTP GET /api/Orders?pageNumber=1&pageSize=8&searchTerm=&status= => 200 in 110ms User=Kien TraceId=0HNQCJ2RLCCH9:00000014
+2026-11-27 07:38:40.184 -08:00 [INF] HTTP GET /orders.html => 304 in 2ms User=anonymous TraceId=0HNQCJ2RLCCHB:00000001
+2026-11-27 07:38:41.091 -08:00 [INF] HTTP GET /api/Orders?pageNumber=1&pageSize=8&searchTerm=&status= => 200 in 343ms User=Kien TraceId=0HNQCJ2RLCCHB:00000002
+2026-11-27 07:42:25.613 -08:00 [INF] Application is shutting down...
+2026-11-27 07:42:43.291 -08:00 [INF] Now listening on: http://localhost:5000
+2026-11-27 07:42:43.425 -08:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-27 07:42:43.428 -08:00 [INF] Hosting environment: Development
+2026-11-27 07:42:43.441 -08:00 [INF] Content root path: D:\KTHP_LTW2\LaundryAPI
+2026-11-27 07:42:51.670 -08:00 [INF] HTTP GET /js/home.js => 200 in 310ms User=anonymous TraceId=0HNQCJKC3GCM7:00000001
+2026-11-27 07:42:53.007 -08:00 [INF] HTTP GET /js/layout.js => 200 in 24ms User=anonymous TraceId=0HNQCJKC3GCM7:00000002
+2026-11-27 07:42:54.060 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 654ms User=Kien TraceId=0HNQCJKC3GCM7:00000003
+2026-11-27 07:49:13.722 -08:00 [INF] HTTP GET /index.html => 304 in 18ms User=anonymous TraceId=0HNQCJKC3GCM8:00000001
+2026-11-27 07:49:13.918 -08:00 [INF] HTTP GET /css/style.css => 304 in 1ms User=anonymous TraceId=0HNQCJKC3GCM8:00000002
+2026-11-27 07:49:14.073 -08:00 [INF] HTTP GET /js/home.js => 200 in 0ms User=anonymous TraceId=0HNQCJKC3GCM8:00000003
+2026-11-27 07:49:14.876 -08:00 [INF] HTTP GET /js/api.js => 200 in 6ms User=anonymous TraceId=0HNQCJKC3GCM8:00000004
+2026-11-27 07:49:14.892 -08:00 [INF] HTTP GET /js/layout.js => 304 in 0ms User=anonymous TraceId=0HNQCJKC3GCM9:00000001
+2026-11-27 07:49:15.674 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 373ms User=Kien TraceId=0HNQCJKC3GCM9:00000002
+2026-11-27 07:49:30.320 -08:00 [INF] HTTP GET /my-orders.html => 200 in 1ms User=anonymous TraceId=0HNQCJKC3GCM9:00000003
+2026-11-27 07:49:30.603 -08:00 [INF] HTTP GET /js/my-orders.js => 200 in 0ms User=anonymous TraceId=0HNQCJKC3GCM9:00000004
+2026-11-27 07:49:37.902 -08:00 [INF] HTTP GET /js/api.js => 304 in 1ms User=anonymous TraceId=0HNQCJKC3GCM9:00000005
+2026-11-27 07:49:38.013 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=100 => 200 in 47ms User=Kien TraceId=0HNQCJKC3GCM9:00000006
+2026-11-27 07:50:28.048 -08:00 [INF] HTTP GET /api/Customers?pageNumber=1&pageSize=10&searchTerm=0384577489 => 200 in 268ms User=Kien TraceId=0HNQCJKC3GCM9:00000007
+2026-11-27 07:50:29.029 -08:00 [INF] HTTP POST /api/Orders => 201 in 971ms User=Kien TraceId=0HNQCJKC3GCM9:00000008
+2026-11-27 07:50:30.633 -08:00 [INF] HTTP GET /js/api.js => 304 in 0ms User=anonymous TraceId=0HNQCJKC3GCM9:00000009
+2026-11-27 07:50:30.635 -08:00 [INF] HTTP GET /js/layout.js => 304 in 0ms User=anonymous TraceId=0HNQCJKC3GCM8:00000005
+2026-11-27 07:50:30.998 -08:00 [INF] HTTP GET /api/Orders?pageNumber=1&pageSize=8&searchTerm=&status= => 200 in 266ms User=Kien TraceId=0HNQCJKC3GCM8:00000006
+2026-11-27 07:50:44.265 -08:00 [INF] HTTP GET /js/home.js => 304 in 0ms User=anonymous TraceId=0HNQCJKC3GCM8:00000007
+2026-11-27 07:50:44.729 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 15ms User=Kien TraceId=0HNQCJKC3GCM8:00000008
+2026-11-27 07:50:48.418 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=100&searchTerm= => 200 in 14ms User=Kien TraceId=0HNQCJKC3GCM8:00000009
+2026-11-27 07:50:53.179 -08:00 [INF] HTTP GET /index.html?pkg=Gi%E1%BA%B7t%20tay%20%C4%91%E1%BB%93%20cao%20c%E1%BA%A5p&qty=1 => 200 in 68ms User=anonymous TraceId=0HNQCJKC3GCM8:0000000A
+2026-11-27 07:50:54.008 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 7ms User=Kien TraceId=0HNQCJKC3GCM8:0000000B
+2026-11-27 16:25:23.312 -08:00 [INF] Now listening on: http://localhost:5000
+2026-11-27 16:25:23.479 -08:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-27 16:25:23.482 -08:00 [INF] Hosting environment: Development
+2026-11-27 16:25:23.484 -08:00 [INF] Content root path: D:\KTHP_LTW2\LaundryAPI
+2026-11-27 16:25:27.196 -08:00 [INF] HTTP GET /index.html => 304 in 173ms User=anonymous TraceId=0HNQCSOCQ589K:00000001
+2026-11-27 16:25:27.345 -08:00 [INF] HTTP GET /css/style.css => 304 in 30ms User=anonymous TraceId=0HNQCSOCQ589K:00000002
+2026-11-27 16:25:27.393 -08:00 [INF] HTTP GET /js/home.js => 304 in 74ms User=anonymous TraceId=0HNQCSOCQ589L:00000001
+2026-11-27 16:25:28.476 -08:00 [INF] HTTP GET /js/api.js => 304 in 7ms User=anonymous TraceId=0HNQCSOCQ589L:00000002
+2026-11-27 16:25:28.476 -08:00 [INF] HTTP GET /js/layout.js => 304 in 8ms User=anonymous TraceId=0HNQCSOCQ589K:00000003
+2026-11-27 16:25:33.246 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 4641ms User=anonymous TraceId=0HNQCSOCQ589K:00000004
+2026-11-27 16:27:23.837 -08:00 [INF] HTTP GET /index.html => 304 in 12ms User=anonymous TraceId=0HNQCSOCQ589K:00000005
+2026-11-27 16:27:24.810 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 454ms User=anonymous TraceId=0HNQCSOCQ589K:00000006
+2026-11-27 16:28:31.004 -08:00 [INF] HTTP GET /index.html => 304 in 1ms User=anonymous TraceId=0HNQCSOCQ589K:00000007
+2026-11-27 16:28:31.708 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 102ms User=anonymous TraceId=0HNQCSOCQ589K:00000008
+2026-11-27 16:31:07.116 -08:00 [INF] HTTP GET /index.html => 304 in 0ms User=anonymous TraceId=0HNQCSOCQ589M:00000001
+2026-11-27 16:31:07.860 -08:00 [INF] HTTP GET /api/LaundryServices?pageNumber=1&pageSize=50&searchTerm= => 200 in 34ms User=anonymous TraceId=0HNQCSOCQ589M:00000002
+2026-11-27 16:51:58.792 -08:00 [INF] Application is shutting down...
