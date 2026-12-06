@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Hệ Thống Quản Trị 2H Laundry Đà Nẵng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="text-slate-700 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Toast & Modal dùng chung -->
+    <div id="toast-container" class="fixed top-6 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div id="modal-box" class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-7 shadow-2xl border border-pink-100 max-h-[90vh] overflow-y-auto"></div>
+    </div>
+
+    <!-- Màn hình chặn nếu không phải Admin -->
+    <div id="admin-denied" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="glass rounded-3xl p-10 max-w-md w-full text-center space-y-4 border border-rose-200">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                <i data-lucide="shield-alert" class="w-7 h-7"></i>
+            </div>
+            <h1 class="text-xl font-extrabold text-slate-800">Khu Vực Dành Riêng Cho Admin</h1>
+            <p class="text-xs text-slate-500">Tài khoản hiện tại không có quyền quản trị hệ thống. Vui lòng đăng nhập bằng tài khoản Admin.</p>
+            <div class="flex justify-center gap-2 pt-2">
+                <a href="/index.html" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Về Trang chủ</a>
+                <button type="button" id="btn-denied-logout" class="px-5 py-2.5 rounded-xl gradient-primary text-white font-bold text-xs">Đăng nhập Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GIAO DIỆN CHÍNH ADMIN DASHBOARD -->
+    <div id="admin-shell" class="min-h-screen flex flex-col lg:flex-row">
+
+        <!-- SIDEBAR BÊN TRÁI -->
+        <aside class="w-full lg:w-64 bg-white/95 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-pink-100 shrink-0 flex flex-col justify-between">
+            <div>
+                <!-- Logo Admin -->
+                <div class="p-5 border-b border-pink-100 flex items-center justify-between">
+                    <a href="/admin.html" class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl gradient-primary flex items-center justify-center text-white font-extrabold text-base shadow-md shadow-pink-500/20">
+                            2H
+                        </div>
+                        <div>
+                            <span class="font-extrabold text-base text-gradient block leading-tight">2H Admin</span>
+                            <span class="text-[11px] font-semibold text-slate-400">Quản trị Cửa hàng</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Menu Điều hướng Admin -->
+                <nav class="p-4 space-y-1.5 text-xs font-bold">
+                    <button type="button" data-admin-tab="overview"
+                        class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl gradient-primary text-white shadow-md shadow-pink-500/20 transition">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>Tổng quan Hệ thống</span>
+                    </button>
+
+                    <button type="button" data-admin-tab="orders"
+                        class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-pink-50 transition">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-pink-500"></i>
+                        <span>Quản lý Đơn hàng</span>
+                    </button>
+
+                    <button type="button" data-admin-tab="services"
+                        class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-sky-50 transition">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-sky-500"></i>
+                        <span>Dịch vụ & Bảng giá</span>
+                    </button>
+
+                    <button type="button" data-admin-tab="customers"
+                        class="admin-nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-purple-50 transition">
+                        <i data-lucide="users" class="w-4 h-4 text-purple-500"></i>
+                        <span>Hồ sơ Khách hàng</span>
+                    </button>
+
+                    <div class="pt-3 mt-3 border-t border-slate-100 space-y-1.5">
+                        <a href="/index.html"
+                            class="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-500 hover:bg-slate-100 transition">
+                            <i data-lucide="store" class="w-4 h-4 text-emerald-500"></i>
+                            <span>Xem Trang chủ Khách</span>
+                        </a>
+                        <a href="/swagger" target="_blank"
+                            class="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-500 hover:bg-slate-100 transition">
+                            <i data-lucide="code-2" class="w-4 h-4 text-sky-500"></i>
+                            <span>Swagger API Docs</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Thông tin tài khoản Admin ở đáy Sidebar -->
+            <div class="p-4 border-t border-pink-100">
+                <div class="p-3 rounded-2xl gradient-soft flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full gradient-primary text-white font-bold text-xs flex items-center justify-center">A</div>
+                        <div class="leading-tight">
+                            <span id="admin-username-lbl" class="text-xs font-extrabold text-slate-800 block">Admin</span>
+                            <span class="text-[10px] font-bold text-sky-600">Quản trị viên</span>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-admin-logout" class="p-2 rounded-xl text-rose-500 hover:bg-white transition" title="Đăng xuất">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- NỘI DUNG BÊN PHẢI -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Topbar Admin -->
+            <header class="bg-white/90 backdrop-blur-md border-b border-pink-100 px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h1 id="admin-page-title" class="text-xl font-extrabold text-slate-800">Tổng quan Hệ thống Giặt Ủi 2H</h1>
+                    <p class="text-xs text-slate-400">Cơ sở 29 Trần Đức Thảo, TP. Đà Nẵng • Cập nhật dữ liệu thời gian thực</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" id="btn-quick-add-service"
+                        class="px-4 py-2 rounded-xl gradient-primary text-white font-bold text-xs shadow-md shadow-pink-500/20 flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Thêm dịch vụ mới
+                    </button>
+                    <a href="/booking.html"
+                        class="px-4 py-2 rounded-xl bg-white border border-sky-200 text-sky-700 font-bold text-xs hover:bg-sky-50 transition flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i> Tạo đơn tại quầy
+                    </a>
+                </div>
+            </header>
+
+            <main class="p-6 space-y-6 max-w-7xl w-full mx-auto">
+
+                <!-- KHU VỰC THỐNG KÊ SƠ ĐỒ CỘT -->
+                <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="glass rounded-3xl p-6 border border-pink-100 flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Biểu đồ Doanh Thu (7 ngày)</span>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <h2 id="kpi-revenue" class="text-2xl font-extrabold text-gradient">0 ₫</h2>
+                                    <span class="text-[11px] font-semibold text-emerald-600">• Tổng doanh thu hợp lệ</span>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="relative h-60 w-full">
+                            <canvas id="chart-revenue-bar"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass rounded-3xl p-6 border border-sky-100 flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Biểu đồ Số Lượng Hệ Thống</span>
+                                <div class="flex flex-wrap items-center gap-3 mt-1.5 text-xs font-bold text-slate-600">
+                                    <span>Đơn hàng: <b id="kpi-orders" class="text-sky-600">0</b></span>
+                                    <span class="text-slate-300">|</span>
+                                    <span id="kpi-pending" class="text-amber-600">0 đơn đang xử lý</span>
+                                    <span class="text-slate-300">|</span>
+                                    <span>Dịch vụ: <b id="kpi-services" class="text-purple-600">0</b></span>
+                                    <span class="text-slate-300">|</span>
+                                    <span>Khách: <b id="kpi-customers" class="text-pink-600">0</b></span>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="relative h-60 w-full">
+                            <canvas id="chart-counts-bar"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 1: ĐƠN HÀNG GẦN ĐÂY & QUẢN LÝ ĐƠN -->
+                <section id="panel-orders" class="glass rounded-3xl overflow-hidden border border-pink-100">
+                    <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-800">Danh Sách Đơn Hàng Giặt Ủi</h2>
+                            <p class="text-xs text-slate-400">Cập nhật nhanh trạng thái giặt sấy 2H và giao nhận</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <input type="text" id="adm-order-search" placeholder="Tìm mã đơn, tên khách..."
+                                class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 focus:border-pink-400 outline-none text-xs" />
+                            <select id="adm-order-status" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold outline-none">
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="Pending">Pending (Chờ lấy)</option>
+                                <option value="Washing">Washing (Đang giặt)</option>
+                                <option value="Ready">Ready (Sẵn sàng giao)</option>
+                                <option value="Completed">Completed (Hoàn thành)</option>
+                                <option value="Cancelled">Cancelled (Đã hủy)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200/70 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+                                    <th class="py-3.5 px-5">Mã đơn</th>
+                                    <th class="py-3.5 px-5">Khách hàng</th>
+                                    <th class="py-3.5 px-5">Chi tiết dịch vụ</th>
+                                    <th class="py-3.5 px-5">Tổng tiền</th>
+                                    <th class="py-3.5 px-5">Trạng thái</th>
+                                    <th class="py-3.5 px-5 text-right">Xử lý nhanh</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-orders-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- TAB 2: QUẢN LÝ DỊCH VỤ & BẢNG GIÁ -->
+                <section id="panel-services" class="glass rounded-3xl overflow-hidden border border-sky-100">
+                    <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-800">Quản Lý Dịch Vụ & Bảng Giá</h2>
+                            <p class="text-xs text-slate-400">Thêm mới, chỉnh sửa giá hoặc tạm ngưng dịch vụ hiển thị trên web</p>
+                        </div>
+                        <button type="button" id="btn-panel-add-service"
+                            class="px-4 py-2 rounded-xl gradient-primary text-white font-bold text-xs shadow-sm flex items-center gap-1.5 self-start">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Thêm dịch vụ
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200/70 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+                                    <th class="py-3.5 px-5">Tên dịch vụ</th>
+                                    <th class="py-3.5 px-5">Đơn vị</th>
+                                    <th class="py-3.5 px-5">Đơn giá</th>
+                                    <th class="py-3.5 px-5">Trạng thái</th>
+                                    <th class="py-3.5 px-5 text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-services-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- TAB 3: QUẢN LÝ KHÁCH HÀNG -->
+                <section id="panel-customers" class="glass rounded-3xl overflow-hidden border border-purple-100">
+                    <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-800">Danh Sách Khách Hàng</h2>
+                            <p class="text-xs text-slate-400">Quản lý thông tin liên hệ và lịch sử đặt đơn của khách</p>
+                        </div>
+                        <a href="/customers.html" class="text-xs font-bold text-sky-600 hover:underline">Mở trang quản lý chi tiết →</a>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200/70 text-[11px] font-bold uppercase tracking-wider text-slate-400 bg-slate-50/70">
+                                    <th class="py-3.5 px-5">Khách hàng</th>
+                                    <th class="py-3.5 px-4">Số điện thoại</th>
+                                    <th class="py-3.5 px-4">Địa chỉ giao nhận</th>
+                                    <th class="py-3.5 px-4 text-center">Đơn / Chi tiêu</th>
+                                    <th class="py-3.5 px-5 text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-customers-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="/js/admin.js?v=20261207-customer-profiles-v1"></script>
+</body>
+</html>
